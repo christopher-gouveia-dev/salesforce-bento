@@ -35,10 +35,7 @@
         <name>CustomLabels</name>
     </types>
     <types>
-        <members>BentoCase.Example_Bear</members>
-        <members>BentoCase.Example_Coffee</members>
-        <members>BentoCase.Example_Git</members>
-        <members>BentoCase.Example_Hardis</members>
+        <members>*</members>
         <name>CustomMetadata</name>
     </types>
     <types>

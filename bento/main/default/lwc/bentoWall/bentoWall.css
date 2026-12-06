@@ -11,7 +11,9 @@
     --vg-lamp: #1fa971;
     --vg-paper: #ffffff;
     --vg-paper-2: #f2f8ff;
-    --vg-pixel: 'Pixelify Sans', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    --vg-pixel: 'Press Start 2P', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    --vg-fs-1: 1.5rem; /* titles (Press Start 2P is 1 em wide per character: 24 px = 15 characters at 410 px) */
+    --vg-fs-2: 1rem; /* section titles */
     --vg-text: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --vg-border: 3px solid var(--vg-ink);
     --vg-shadow: 6px 6px 0 var(--vg-ink);
@@ -24,6 +26,13 @@
     background: var(--vg-sky);
     color: var(--vg-ink);
     font-family: var(--vg-text);
+}
+
+@media (min-width: 700px) {
+    :host {
+        --vg-fs-1: 2rem;
+        --vg-fs-2: 1.5rem;
+    }
 }
 
 .page {
@@ -44,7 +53,7 @@
 
 .title {
     margin: 0;
-    font: 700 clamp(2rem, 9vw, 3.5rem) / 1 var(--vg-pixel);
+    font: 400 var(--vg-fs-1)/1.4 var(--vg-pixel);
     text-transform: uppercase;
 }
 
@@ -65,7 +74,7 @@ a.cta:visited {
     background: var(--vg-buoy);
     box-shadow: var(--vg-shadow-sm);
     color: var(--vg-ink);
-    font: 700 1rem var(--vg-pixel);
+    font: 400 1rem/1.5 var(--vg-pixel);
     text-decoration: none;
     touch-action: manipulation;
 }
@@ -186,7 +195,7 @@ a.slot-link:visited {
     height: 100%;
     background: rgba(255, 255, 255, 0.55);
     color: var(--vg-ink);
-    font: 700 1.75rem var(--vg-pixel);
+    font: 400 1.25rem/1.4 var(--vg-pixel);
     text-decoration: none;
 }
 
@@ -222,7 +231,7 @@ a.slot-link:hover {
 .name {
     max-width: 100%;
     overflow: hidden;
-    font: 700 0.75rem / 1.1 var(--vg-pixel);
+    font: 400 0.75rem/1.5 var(--vg-pixel);
     overflow-wrap: anywhere;
 }
 
@@ -325,7 +334,7 @@ a.slot-link:hover {
 
 .detail-title {
     margin: 0;
-    font: 700 1.75rem / 1.1 var(--vg-pixel);
+    font: 400 var(--vg-fs-2)/1.5 var(--vg-pixel);
     overflow-wrap: anywhere;
 }
 
@@ -359,7 +368,7 @@ a.profile:visited {
     background: var(--vg-paper);
     box-shadow: var(--vg-shadow-sm);
     color: var(--vg-ink);
-    font: 700 1rem var(--vg-pixel);
+    font: 400 1rem/1.5 var(--vg-pixel);
     cursor: pointer;
     touch-action: manipulation;
 }

@@ -2,5 +2,5 @@
 <StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
     <cacheControl>Public</cacheControl>
     <contentType>application/zip</contentType>
-    <description>CG - lab-hardis - Self-hosted fonts of the bento (Pixelify Sans, Atkinson Hyperlegible), SIL Open Font License 1.1. Same files as the Lab siteFonts.</description>
+    <description>CG - lab-hardis - Self-hosted fonts of the bento (Press Start 2P, Atkinson Hyperlegible), SIL Open Font License 1.1. Same files as the Lab siteFonts.</description>
 </StaticResource>
