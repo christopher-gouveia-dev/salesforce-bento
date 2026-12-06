@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AuthorName__c</fullName>
+    <description>CG - lab-hardis - First and last name given by Sign In with LinkedIn (optional).</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Author Name</label>
+    <length>80</length>
+    <type>Text</type>
+</CustomField>

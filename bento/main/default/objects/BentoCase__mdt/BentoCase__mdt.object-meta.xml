@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>CG - lab-hardis - One case of the public bento: one record, one file, one deployable component.</description>
+    <label>Bento Case</label>
+    <pluralLabel>Bento Cases</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

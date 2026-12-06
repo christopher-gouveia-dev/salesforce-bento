@@ -1,0 +1,124 @@
+---
+# Publication of a bento case: Pull Request from a case/<uuid> branch -> guard -> sfdx-hardis check -> merge -> deploy.
+# Everything runs in one workflow run: a merge made with GITHUB_TOKEN does not trigger workflows on push.
+on:
+  pull_request:
+    branches:
+      - main
+name: Publish Bento Case
+permissions:
+  contents: read
+
+env:
+  SFDX_DEPLOY_WAIT_MINUTES: "30"
+  SFDX_TEST_WAIT_MINUTES: "30"
+  FORCE_COLOR: "1"
+
+jobs:
+  guard:
+    name: Guard
+    if: ${{ startsWith(github.head_ref, 'case/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The guard script is the one of main, never the one of the Pull Request
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check the case
+        env:
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PULL_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          test "$HEAD_REPOSITORY" = "$GITHUB_REPOSITORY" || { echo "Cases cannot come from a fork"; exit 1; }
+          git fetch origin "pull/$PULL_NUMBER/head"
+          python3 -I scripts/guard.py "$HEAD_REF" "$HEAD_SHA"
+
+  check:
+    name: Check
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: ghcr.io/hardisgroupcom/sfdx-hardis-ubuntu:latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout the case
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Simulate deployment
+        env:
+          SFDX_AUTH_URL_MAIN: ${{ secrets.SFDX_AUTH_URL_MAIN }}
+          CI_COMMIT_REF_NAME: main
+          ORG_ALIAS: main
+          CONFIG_BRANCH: main
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          sf hardis:auth:login
+          sf hardis:project:deploy:smart --check
+
+  merge:
+    name: Merge
+    needs: [guard, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Squash merge the checked commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PULL_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # "sha" refuses the merge if a commit was added after the checks; retried when main moved meanwhile
+          for attempt in 1 2 3 4 5; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PULL_NUMBER/merge" -f sha="$HEAD_SHA" -f merge_method=squash && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+  deploy:
+    name: Deploy
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # No concurrency group: GitHub would cancel pending cases. Every run deploys the whole main branch.
+    container: ghcr.io/hardisgroupcom/sfdx-hardis-ubuntu:latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Deploy
+        env:
+          SFDX_AUTH_URL_MAIN: ${{ secrets.SFDX_AUTH_URL_MAIN }}
+          CI_COMMIT_REF_NAME: main
+          ORG_ALIAS: main
+          CONFIG_BRANCH: main
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          sf hardis:auth:login
+          sf hardis:project:deploy:smart
+      - name: Archive sfdx-hardis reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sfdx-hardis reports
+          path: hardis-report

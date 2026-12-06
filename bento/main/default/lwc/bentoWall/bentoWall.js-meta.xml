@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <description>CG - lab-hardis - Public bento of the visitor cases.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>Bento Wall</masterLabel>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="labUrl" type="String" label="Lab URL" description="Page of the Lab where a case is created"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,15 @@
+{
+  "packageDirectories": [
+    {
+      "path": "bento",
+      "default": true
+    },
+    {
+      "path": "cases"
+    }
+  ],
+  "name": "salesforce-bento",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "68.0"
+}

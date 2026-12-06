@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Logo__c</fullName>
+    <description>CG - lab-hardis - OpenMoji hexadecimal code (SVG file name).</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Logo</label>
+    <length>60</length>
+    <type>Text</type>
+</CustomField>

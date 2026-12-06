@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Photo__c</fullName>
+    <description>CG - lab-hardis - LinkedIn photo as a data URI, 30000 characters at most (optional).</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Photo</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

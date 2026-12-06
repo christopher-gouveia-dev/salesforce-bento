@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customLabels>
+        <label>Le mur bento</label>
+        <name>Bento_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>Chaque case a été envoyée par un visiteur et livrée par une Pull Request Git.</label>
+        <name>Bento_Intro</name>
+    </customLabels>
+    <customLabels>
+        <label>Créer ma case</label>
+        <name>Bento_Create</name>
+    </customLabels>
+    <customLabels>
+        <label>Aucune case pour le moment.</label>
+        <name>Bento_Empty</name>
+    </customLabels>
+    <customLabels>
+        <label>Chargement…</label>
+        <name>Bento_Loading</name>
+    </customLabels>
+    <customLabels>
+        <label>Le bento est indisponible, réessayez plus tard.</label>
+        <name>Bento_Error</name>
+    </customLabels>
+    <customLabels>
+        <label>Emojis : OpenMoji, licence</label>
+        <name>Bento_Credits</name>
+    </customLabels>
+    <customLabels>
+        <label>Fermer</label>
+        <name>Bento_Close</name>
+    </customLabels>
+    <customLabels>
+        <label>Profil LinkedIn</label>
+        <name>Bento_LinkedIn</name>
+    </customLabels>
+</Translations>

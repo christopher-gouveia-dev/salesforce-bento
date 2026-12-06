@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Bento_Title</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Title</shortDescription>
+        <value>The bento wall</value>
+    </labels>
+    <labels>
+        <fullName>Bento_Intro</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Intro</shortDescription>
+        <value>Each case was sent by a visitor and delivered by a Git pull request.</value>
+    </labels>
+    <labels>
+        <fullName>Bento_Create</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Create</shortDescription>
+        <value>Create my case</value>
+    </labels>
+    <labels>
+        <fullName>Bento_Empty</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Empty</shortDescription>
+        <value>No case yet.</value>
+    </labels>
+    <labels>
+        <fullName>Bento_Loading</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Loading</shortDescription>
+        <value>Loading…</value>
+    </labels>
+    <labels>
+        <fullName>Bento_Error</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Error</shortDescription>
+        <value>The bento is unavailable, please try again later.</value>
+    </labels>
+    <labels>
+        <fullName>Bento_Credits</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Credits</shortDescription>
+        <value>Emojis: OpenMoji, license</value>
+    </labels>
+    <labels>
+        <fullName>Bento_Close</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_Close</shortDescription>
+        <value>Close</value>
+    </labels>
+    <labels>
+        <fullName>Bento_LinkedIn</fullName>
+        <categories>Bento</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bento_LinkedIn</shortDescription>
+        <value>LinkedIn profile</value>
+    </labels>
+</CustomLabels>

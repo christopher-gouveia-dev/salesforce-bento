@@ -1,0 +1,80 @@
+<template>
+    <div class="page">
+        <header class="head">
+            <div>
+                <h1 class="title">{labels.TITLE}</h1>
+                <p class="intro">{labels.INTRO}</p>
+            </div>
+            <template lwc:if={labUrl}>
+                <a class="cta" href={labUrl}>{labels.CREATE} <span aria-hidden="true">→</span></a>
+            </template>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <p class="state" aria-busy="true">{labels.LOADING}</p>
+        </template>
+        <template lwc:if={hasError}>
+            <p class="state" role="alert">{labels.ERROR}</p>
+        </template>
+        <template lwc:if={isEmpty}>
+            <p class="state">{labels.EMPTY}</p>
+        </template>
+
+        <ul class="grid">
+            <template for:each={cases} for:item="item">
+                <li key={item.key} class={item.className}>
+                    <button class="face" data-key={item.key} onclick={handleOpen}>
+                        <img class="logo" src={item.logoUrl} alt="" loading="lazy" />
+                        <span class="name">{item.title}</span>
+                        <span class="comment">{item.comment}</span>
+                        <template lwc:if={item.hasAuthor}>
+                            <span class="author">
+                                <template lwc:if={item.photo}>
+                                    <img class="photo" src={item.photo} alt="" />
+                                </template>
+                                <span>{item.authorName}</span>
+                            </span>
+                        </template>
+                    </button>
+                </li>
+            </template>
+            <template for:each={freeSlots} for:item="slot">
+                <li key={slot.key} class="tile w1 h1 slot">
+                    <template lwc:if={labUrl}>
+                        <a class="slot-link" href={labUrl} aria-label={labels.CREATE}><span aria-hidden="true">+</span></a>
+                    </template>
+                    <template lwc:else>
+                        <span class="slot-link" aria-hidden="true">+</span>
+                    </template>
+                </li>
+            </template>
+        </ul>
+
+        <footer class="credits">
+            {labels.CREDITS} <a href="https://openmoji.org" target="_blank" rel="noopener noreferrer">OpenMoji</a> ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+        </footer>
+    </div>
+
+    <template lwc:if={selected}>
+        <div class="overlay" onkeydown={handleKeydown}>
+            <div class={selected.detailClass} role="dialog" aria-modal="true" aria-label={selected.title}>
+                <img class="detail-logo" src={selected.logoUrl} alt="" />
+                <h2 class="detail-title">{selected.title}</h2>
+                <p class="detail-comment">{selected.comment}</p>
+                <template lwc:if={selected.hasAuthor}>
+                    <p class="detail-author">
+                        <template lwc:if={selected.photo}>
+                            <img class="photo" src={selected.photo} alt="" />
+                        </template>
+                        <span>{selected.authorName}</span>
+                    </p>
+                </template>
+                <template lwc:if={selected.profileUrl}>
+                    <a class="profile" href={selected.profileUrl} target="_blank" rel="noopener noreferrer nofollow">{labels.LINKEDIN}</a>
+                </template>
+                <button class="close" onclick={handleClose}>{labels.CLOSE}</button>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SubmittedAt__c</fullName>
+    <description>CG - lab-hardis - Date the case was sent from the Lab.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Submitted At</label>
+    <type>DateTime</type>
+</CustomField>
